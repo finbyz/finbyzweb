@@ -202,7 +202,7 @@
       </div>
       {% endif %}
       <div>
-         {%- if doctype not in ["Ad Campaign" , "Web Stories"] -%}
+         {%- if doctype not in ["Ad Campaign" , "Web Stories"] and route != "login" -%}
       
          <header>
          
@@ -231,7 +231,7 @@
             </div>
          </div>
 
-         {%- if doctype not in ["Ad Campaign" , "Web Stories"]-%}
+         {%- if doctype not in ["Ad Campaign" , "Web Stories"] and route != "login" -%}
          {%- if footer is defined -%}
          <footer class="page-footer">
             <div class="container-fluid pl-0 pr-0">
@@ -242,7 +242,7 @@
          {%- endif -%}
       </div>
 
-      {%- if doctype not in ["Ad Campaign" , "Web Stories"] -%}
+      {%- if doctype not in ["Ad Campaign" , "Web Stories"] and route != "login" -%}
       <div>
          {%- block footer -%}{% include "templates/includes/footer/footer.html" %}{%- endblock -%}
       </div>
