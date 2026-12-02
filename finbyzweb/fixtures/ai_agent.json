@@ -7,8 +7,8 @@
   "gemini_cache": null,
   "knowledge_base": "",
   "lc_agent_type": "",
-  "llm": "openai/gpt-4.1-mini",
-  "llm_provider": "OpenAI",
+  "llm": "anthropic/claude-haiku-5-5",
+  "llm_provider": "Anthropic",
   "max_iterations": 3,
   "max_tokens": 0,
   "memory_type": "Buffer Memory",
@@ -21,7 +21,7 @@
     "type": "system"
    }
   ],
-  "modified": "2025-11-03 18:11:04.494876",
+  "modified": "2026-12-02 22:30:19.156134",
   "name": "FAQs Agent",
   "output_schema": "{\r\n    \"$defs\": {\r\n        \"FAQ\": {\r\n            \"properties\": {\r\n                \"question\": {\r\n                    \"description\": \"The question part of the FAQ\",\r\n                    \"title\": \"Question\",\r\n                    \"type\": \"string\"\r\n                },\r\n                \"answer\": {\r\n                    \"description\": \"The answer to the FAQ question\",\r\n                    \"title\": \"Answer\",\r\n                    \"type\": \"string\"\r\n                }\r\n            },\r\n            \"required\": [\r\n                \"question\",\r\n                \"answer\"\r\n            ],\r\n            \"title\": \"FAQ\",\r\n            \"type\": \"object\"\r\n        }\r\n    },\r\n    \"properties\": {\r\n        \"faqs\": {\r\n            \"description\": \"List of FAQs generated for a webpage or company section\",\r\n            \"items\": {\r\n                \"$ref\": \"#/$defs/FAQ\"\r\n            },\r\n            \"title\": \"Faqs\",\r\n            \"type\": \"array\"\r\n        }\r\n    },\r\n    \"required\": [\r\n        \"faqs\"\r\n    ],\r\n    \"title\": \"FAQList\",\r\n    \"type\": \"object\"\r\n}",
   "temperature": 0.7,
