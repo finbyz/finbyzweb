@@ -256,6 +256,12 @@ def _save_website_lead(lead_name, company_name, mobile_no, email, source_web_pag
 		_split_unknown_utm(data, utm)
 		for fieldname, value in utm.items():
 			data.set(fieldname, value)
+		# Lead "Source" (utm_source): the channel the visitor first came from; without journey
+		# data the visitor's own known UTM source, else "Website". Never left empty.
+		channel_source = source_from_channel((journey or {}).get("first_channel"))
+		if channel_source and data.utm_source not in (None, "", "Website", channel_source):
+			data.set(UTM_OTHER_FIELD, "\n".join(filter(None, [data.get(UTM_OTHER_FIELD), f"utm_source: {data.utm_source}"])))
+		data.utm_source = channel_source or data.utm_source or "Website"
 		for fieldname, value in (journey or {}).items():
 			if data.meta.has_field(fieldname):
 				data.set(fieldname, value)
@@ -283,6 +289,33 @@ def _save_website_lead(lead_name, company_name, mobile_no, email, source_web_pag
 				frappe.db.commit()
 				raise
 	frappe.db.commit()
+
+
+# Website first_channel (finbyzwebsite src/lib/attribution.ts) -> Lead Source (UTM Source record).
+# Same meaning as an older Source value: reuse it, so reports stay comparable with earlier leads.
+CHANNEL_SOURCE = {
+	"Organic search": "WebSearch",
+	"Social": "Social Media",
+	"Paid": "Advertisement",
+	"Referral": "referral",
+	"Frappe partner listing": "Partner listing",
+	"Campaign": "Campaign",
+	"AI assistant": "AI assistant",
+	"Google Business Profile": "Google Business Profile",
+	"Direct": "Direct",
+	"Email": "Email",
+	"Directory / marketplace": "Directory / marketplace",
+	"Frappe Cloud marketplace": "Frappe Cloud marketplace",
+}
+
+
+def source_from_channel(channel):
+	"""Lead Source for a website first_channel, or None when there is no channel or no such record."""
+	channel = (channel or "").strip()
+	if channel.startswith("Campaign"):
+		channel = "Campaign"  # "Campaign (newsletter)" etc.
+	source = CHANNEL_SOURCE.get(channel)
+	return source if source and frappe.db.exists("UTM Source", source) else None
 
 
 UTM_LINK_DOCTYPES = {"utm_source": "UTM Source", "utm_medium": "UTM Medium", "utm_campaign": "UTM Campaign"}
