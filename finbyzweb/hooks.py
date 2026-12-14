@@ -182,3 +182,5 @@ override_doctype_dashboards = {
 from erpnext.support.doctype.issue import issue
 from finbyzweb.finbyzweb.monkey_patch.issue import get_issue_list
 issue.get_issue_list = get_issue_list
+# Flow agents (FinByzAI hub)
+flow_agents = ["finbyzweb.flow_agents.agents"]
