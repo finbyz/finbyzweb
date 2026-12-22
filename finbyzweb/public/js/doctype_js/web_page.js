@@ -19,33 +19,6 @@ frappe.ui.form.on("Web Page", {
         });
 
         // --------------------------------------------
-        // Generate FAQs Button
-        // --------------------------------------------
-        if (frm.doc.published && !frm.is_new()) {
-            frm.add_custom_button(__('Generate FAQs'), function() {
-                frappe.confirm(
-                    'This will generate FAQs using AI and replace existing FAQs. Continue?',
-                    function() {
-                        frappe.call({
-                            method: 'finbyzweb.faqs_api.generate_faqs',
-                            args: {
-                                doctype: 'Web Page',
-                                docname: frm.doc.name
-                            },
-                            freeze: true,
-                            freeze_message: __('Generating FAQs...'),
-                            callback: function(r) {
-                                if (r.message && r.message.success) {
-                                    frm.reload_doc();
-                                }
-                            }
-                        });
-                    }
-                );
-            }, __('AI Tools')); // ✅ Grouped under “AI Tools”
-        }
-
-        // --------------------------------------------
         // Generate Related Content Button (New)
         // --------------------------------------------
         if (frm.doc.published && !frm.is_new()) {

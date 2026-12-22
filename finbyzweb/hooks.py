@@ -183,6 +183,3 @@ from erpnext.support.doctype.issue import issue
 from finbyzweb.finbyzweb.monkey_patch.issue import get_issue_list
 issue.get_issue_list = get_issue_list
 # AI Functions (FinByzAI hub)
-# Related Links Finder is an AI Function: the page editor waits for its answer (see hub_functions.py)
-finbyzai_prompts = ["finbyzweb.hub_functions.prompts"]
-finbyzai_functions = ["finbyzweb.hub_functions.functions"]
