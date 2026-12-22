@@ -595,9 +595,7 @@ def revise_content(doc_name, user_input):
     """Rewrite the full page content using the Content Writer Agent."""
     frappe.has_permission("NextJS Page", "write", doc_name, throw=True)
     doc = frappe.get_doc("NextJS Page", doc_name)
-    settings = frappe.get_single("NextJS AI Settings")
-    agent_name = settings.content_writer_agent
-    agent = _get_agent(agent_name)
+    agent = _get_agent("content_writer_agent")
     result = agent.invoke(
         title=doc.title,
         content=doc.content or "",
