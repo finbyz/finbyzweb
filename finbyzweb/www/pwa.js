@@ -58,43 +58,8 @@ if ('serviceWorker' in navigator) {
         // window.vapidPublicKey = new Uint8Array('{{ vapid_public_key }}');
     }
 
-    window.addEventListener('load', function () {
-        if (navigator.serviceWorker.controller) {
-            console.log('[PWA] ServiceWorker found, no need to register');
-        } else {
-            navigator.serviceWorker.register('/sw.js').then(
-                function (registration) {
-                    // Registration was successful
-                    console.log('[PWA] ServiceWorker registration successful with scope: ' + registration.scope);
-
-                    if (window.vapidPublicKey) {
-                        console.log('[PWA] Subscribing to push notifications');
-
-                        registration.pushManager.subscribe({
-                            userVisibleOnly: true,
-                            applicationServerKey: window.vapidPublicKey
-                        }).then(
-                            function (pushSubscription) {
-                                console.log(pushSubscription.subscriptionId);
-                                console.log(pushSubscription.endpoint);
-                                // The push subscription details needed by the application
-                                // server are now available, and can be sent to it using,
-                                // for example, an XMLHttpRequest.
-                            }, function (error) {
-                                // During development it often helps to log errors to the
-                                // console. In a production environment it might make sense to
-                                // also report information about errors back to the
-                                // application server.
-                                console.log(error);
-                            }
-                        );
-                    }
-                }, function (err) {
-                    // registration failed :(
-                    console.log('[PWA] ServiceWorker registration failed: ', err);
-                });
-        }
-    });
+    // No service worker is registered any more: it kept old copies of every page and file.
+    // /sw.js now only removes the one that browsers still have.
 
     var installPromptEvent = null;
     window.addEventListener('beforeinstallprompt', function (e) {
