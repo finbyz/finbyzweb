@@ -1,1 +1,2 @@
 finbyzweb.finbyzweb.patches.updating_backlink_register_type_value
+finbyzweb.finbyzweb.patches.encrypt_seo_sites_passwords
