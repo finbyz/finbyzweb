@@ -201,6 +201,17 @@ def _journey_summary(journey):
 	return text
 
 
+def _fit_source_web_page(url, limit=140):
+	"""Lead.source_web_page is a 140-char Data field; a long page URL (query string from the
+	contact form) must not refuse the inquiry. Drop the #fragment, then the query string, then cut."""
+	url = (url or "").strip()
+	if len(url) > limit:
+		url = url.split("#", 1)[0]
+	if len(url) > limit:
+		url = url.split("?", 1)[0]
+	return url[:limit]
+
+
 def _save_website_lead(lead_name, company_name, mobile_no, email, source_web_page, message, utm=None, journey=None):
 	"""Create a Lead from a website form.
 
@@ -215,6 +226,7 @@ def _save_website_lead(lead_name, company_name, mobile_no, email, source_web_pag
 	email = (email or "").strip()
 	lead_name = (lead_name or "").strip()[:140]
 	company_name = (company_name or "").strip()[:140]
+	source_web_page = _fit_source_web_page(source_web_page)
 	if not (email or (mobile_no or "").strip()):
 		frappe.throw("Please enter your email or phone number.")
 	existing = email and frappe.db.get_value("Lead", {"email_id": email}, "name")
